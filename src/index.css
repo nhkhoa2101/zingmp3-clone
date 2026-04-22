@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-zing-bg: #170f23;
+  --color-zing-sidebar: #231b2e;
+  --color-zing-player: #170f23;
+  --color-zing-primary: #9b4de0;
+  --color-zing-text-primary: #ffffff;
+  --color-zing-text-secondary: rgba(255, 255, 255, 0.5);
+  --color-zing-border: rgba(255, 255, 255, 0.1);
+  --color-zing-hover: rgba(255, 255, 255, 0.1);
+  
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-zing-bg text-zing-text-primary antialiased;
+    font-family: var(--font-sans);
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+@layer utilities {
+  .zing-glass {
+    @apply bg-[rgba(23,15,35,0.8)] backdrop-blur-md;
+  }
+  
+  .search-dropdown-glass {
+    @apply bg-[#34224f] shadow-[0_4px_6px_rgba(0,0,0,0.1),0_1px_3px_rgba(0,0,0,0.08)];
+  }
+}
