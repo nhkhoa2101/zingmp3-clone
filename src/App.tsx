@@ -3,14 +3,32 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { MainContent } from './components/MainContent';
 import { Player } from './components/Player';
+import { cn } from './lib/utils';
 
 export default function App() {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isSidebarExpanded, setIsSidebarExpanded] = useState(true);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 1024) {
+        setIsSidebarExpanded(false);
+      } else {
+        setIsSidebarExpanded(true);
+      }
+    };
+    
+    // Initial check
+    handleResize();
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const handlePlaySong = () => {
     setIsPlaying(true);
@@ -19,10 +37,13 @@ export default function App() {
   return (
     <div className="relative h-screen bg-zing-bg overflow-hidden">
       {/* Fixed Sidebar */}
-      <Sidebar />
+      <Sidebar isExpanded={isSidebarExpanded} onToggle={() => setIsSidebarExpanded(!isSidebarExpanded)} />
 
       {/* Main Container */}
-      <div className="ml-[240px] h-full flex flex-col">
+      <div className={cn(
+          "h-full flex flex-col transition-all duration-300",
+          isSidebarExpanded ? "ml-[240px]" : "ml-[70px]"
+      )}>
         {/* Fixed Header (within container) */}
         <Header />
 
