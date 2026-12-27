@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Local package-manager migration backups
+/.tmp/pnpm-migration-20261228/

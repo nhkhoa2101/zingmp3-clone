@@ -1,0 +1,8 @@
+packages:
+  - .
+
+# Permit only the install scripts required by this project.
+allowBuilds:
+  'esbuild': true
+  'fsevents': true
+  'protobufjs': false
